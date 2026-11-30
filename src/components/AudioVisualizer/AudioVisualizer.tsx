@@ -10,6 +10,22 @@ interface AudioVisualizerProps {
 const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ analyserNodes, isPlaying }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameRef = useRef<number | null>(null);
+  // Reusable buffers to avoid per-frame allocation (GC pressure at 60fps)
+  const leftDataArrayRef = useRef<Uint8Array | null>(null);
+  const rightDataArrayRef = useRef<Uint8Array | null>(null);
+  // Pre-computed gradient stops (no per-frame LinearGradient creation)
+  const gradientStops = {
+    left: [
+      { offset: 0, color: '#065f46' },
+      { offset: 0.7, color: '#059669' },
+      { offset: 1, color: '#34d399' },
+    ],
+    right: [
+      { offset: 0, color: '#1e3a8a' },
+      { offset: 0.7, color: '#2563eb' },
+      { offset: 1, color: '#60a5fa' },
+    ],
+  };
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -37,10 +53,13 @@ const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ analyserNodes, isPlay
     }
     
     const bufferLength = analyserLeft.frequencyBinCount;
-    const leftDataArray = new Uint8Array(bufferLength);
-    const rightDataArray = new Uint8Array(bufferLength);
-    analyserLeft.getByteFrequencyData(leftDataArray);
-    analyserRight.getByteFrequencyData(rightDataArray);
+    // Reuse buffers instead of allocating new ones each frame
+    if (!leftDataArrayRef.current || leftDataArrayRef.current.length !== bufferLength) {
+      leftDataArrayRef.current = new Uint8Array(bufferLength);
+      rightDataArrayRef.current = new Uint8Array(bufferLength);
+    }
+    analyserLeft.getByteFrequencyData(leftDataArrayRef.current);
+    analyserRight.getByteFrequencyData(rightDataArrayRef.current);
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     
@@ -52,30 +71,28 @@ const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ analyserNodes, isPlay
     const maxBarHeight = centerY * 0.98;
 
     let x = barSlotWidth * (1 - barWidthPercentage) / 2;
+    const leftData = leftDataArrayRef.current;
+    const rightData = rightDataArrayRef.current;
 
     for (let i = 0; i < numBars; i++) {
       const dataIndex = Math.floor((i / numBars) * (bufferLength * 0.65));
       
       // Left channel (top half, green)
-      let leftBarHeight = (leftDataArray[dataIndex] / 255.0) * maxBarHeight;
+      let leftBarHeight = (leftData[dataIndex] / 255.0) * maxBarHeight;
       leftBarHeight = Math.max(2, leftBarHeight);
 
       const leftGradient = ctx.createLinearGradient(x, centerY, x, centerY - leftBarHeight);
-      leftGradient.addColorStop(0, '#065f46'); 
-      leftGradient.addColorStop(0.7, '#059669');
-      leftGradient.addColorStop(1, '#34d399'); 
+      gradientStops.left.forEach(s => leftGradient.addColorStop(s.offset, s.color));
       
       ctx.fillStyle = leftGradient;
       ctx.fillRect(x, centerY - leftBarHeight, barWidth, leftBarHeight);
 
       // Right channel (bottom half, blue)
-      let rightBarHeight = (rightDataArray[dataIndex] / 255.0) * maxBarHeight;
+      let rightBarHeight = (rightData[dataIndex] / 255.0) * maxBarHeight;
       rightBarHeight = Math.max(2, rightBarHeight);
 
       const rightGradient = ctx.createLinearGradient(x, centerY, x, centerY + rightBarHeight);
-      rightGradient.addColorStop(0, '#1e3a8a');
-      rightGradient.addColorStop(0.7, '#2563eb'); 
-      rightGradient.addColorStop(1, '#60a5fa'); 
+      gradientStops.right.forEach(s => rightGradient.addColorStop(s.offset, s.color));
       
       ctx.fillStyle = rightGradient;
       ctx.fillRect(x, centerY, barWidth, rightBarHeight);
