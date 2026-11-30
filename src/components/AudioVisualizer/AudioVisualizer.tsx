@@ -10,6 +10,10 @@ interface AudioVisualizerProps {
 const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ analyserNodes, isPlaying }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameRef = useRef<number | null>(null);
+  // Reused across animation frames: allocating fresh Uint8Arrays 60x/second
+  // churns the GC and causes audible/visual jank while audio is playing.
+  const buffersRef = useRef<{ leftLen: number; rightLen: number; left: Uint8Array; right: Uint8Array } | null>(null);
+  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -19,7 +23,12 @@ const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ analyserNodes, isPlay
       animationFrameRef.current = null;
       return;
     }
-    const ctx = canvas.getContext('2d');
+    // getContext returns a cached object per canvas, but cache it here too so
+    // the per-frame lookup is skipped entirely.
+    if (!ctxRef.current || ctxRef.current.canvas !== canvas) {
+      ctxRef.current = canvas.getContext('2d');
+    }
+    const ctx = ctxRef.current;
     if (!ctx) return;
 
     if (!isPlaying) {
@@ -37,8 +46,22 @@ const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ analyserNodes, isPlay
     }
     
     const bufferLength = analyserLeft.frequencyBinCount;
-    const leftDataArray = new Uint8Array(bufferLength);
-    const rightDataArray = new Uint8Array(bufferLength);
+    const rightBufferLength = analyserRight.frequencyBinCount;
+    // Reuse the frequency buffers between frames: getByteFrequencyData fully
+    // overwrites them, so they only need to be reallocated when an analyser's
+    // bin count changes (different FFT size / new audio graph).
+    let buffers = buffersRef.current;
+    if (!buffers || buffers.leftLen !== bufferLength || buffers.rightLen !== rightBufferLength) {
+      buffers = {
+        leftLen: bufferLength,
+        rightLen: rightBufferLength,
+        left: new Uint8Array(bufferLength),
+        right: new Uint8Array(rightBufferLength),
+      };
+      buffersRef.current = buffers;
+    }
+    const leftDataArray = buffers.left;
+    const rightDataArray = buffers.right;
     analyserLeft.getByteFrequencyData(leftDataArray);
     analyserRight.getByteFrequencyData(rightDataArray);
 
