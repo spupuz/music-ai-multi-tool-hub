@@ -10,6 +10,7 @@ interface AudioVisualizerProps {
 const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ analyserNodes, isPlaying }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameRef = useRef<number | null>(null);
+  const frequencyDataRef = useRef<{ left: Uint8Array; right: Uint8Array } | null>(null);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -37,8 +38,17 @@ const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ analyserNodes, isPlay
     }
     
     const bufferLength = analyserLeft.frequencyBinCount;
-    const leftDataArray = new Uint8Array(bufferLength);
-    const rightDataArray = new Uint8Array(bufferLength);
+    let frequencyData = frequencyDataRef.current;
+    if (!frequencyData || frequencyData.left.length !== bufferLength) {
+      // Reuse FFT buffers across frames. At 60 FPS this avoids 120 array
+      // allocations per second, reducing GC pressure without changing output.
+      frequencyData = {
+        left: new Uint8Array(bufferLength),
+        right: new Uint8Array(bufferLength),
+      };
+      frequencyDataRef.current = frequencyData;
+    }
+    const { left: leftDataArray, right: rightDataArray } = frequencyData;
     analyserLeft.getByteFrequencyData(leftDataArray);
     analyserRight.getByteFrequencyData(rightDataArray);
 
