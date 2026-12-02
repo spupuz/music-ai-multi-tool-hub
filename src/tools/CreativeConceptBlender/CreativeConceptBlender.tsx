@@ -574,7 +574,23 @@ export const CreativeConceptBlender: React.FC<ToolProps> = ({ trackLocalEvent })
                                                 <Button onClick={() => handleSaveNote(entry.concept.id)} size="xs" variant="success" className="px-3">Save</Button>
                                             </div>
                                         ) : (
-                                            entry.note && <p className="text-[10px] font-bold text-yellow-600 dark:text-yellow-500 italic bg-yellow-500/10 p-2 rounded-xl cursor-pointer hover:bg-yellow-500/20 transition-all" onClick={() => setEditingNoteForId(entry.concept.id)}>// {entry.note}</p>
+                                            entry.note && (
+                                                <div
+                                                    role="button"
+                                                    tabIndex={0}
+                                                    onClick={() => setEditingNoteForId(entry.concept.id)}
+                                                    onKeyDown={(e) => {
+                                                        if (e.key === 'Enter' || e.key === ' ') {
+                                                            e.preventDefault();
+                                                            setEditingNoteForId(entry.concept.id);
+                                                        }
+                                                    }}
+                                                    className="text-[10px] font-bold text-yellow-600 dark:text-yellow-500 italic bg-yellow-500/10 p-2 rounded-xl cursor-pointer hover:bg-yellow-500/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                                                    aria-label={`Edit note for ${entry.concept.id.slice(0, 8)}`}
+                                                >
+                                                    // {entry.note}
+                                                </div>
+                                            )
                                         )}
                                         <div className="flex flex-wrap gap-2">
                                             <Button onClick={() => handleLoadSavedConcept(entry)} size="xs" variant="ghost" className="bg-blue-600/10 text-blue-600 hover:bg-blue-600 hover:text-white px-3 flex-1 border-none" startIcon={<LoadIcon className="w-3 h-3" />}>Load</Button>

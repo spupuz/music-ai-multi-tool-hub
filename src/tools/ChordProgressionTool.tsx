@@ -657,9 +657,21 @@ const ChordProgressionTool: React.FC<ToolProps> = ({ trackLocalEvent }) => {
                                   </div>
                               ) : (
                                 fav.note && (
-                                  <p className="text-[10px] font-bold text-yellow-600 dark:text-yellow-400 italic mb-6 p-3 bg-yellow-500/5 rounded-2xl border border-yellow-500/10 backdrop-blur-sm cursor-pointer hover:bg-yellow-500/10 transition-colors" onClick={() => setEditingNoteForId(fav.id)}>
-                                    “{fav.note}”
-                                  </p>
+                                    <div
+                                        role="button"
+                                        tabIndex={0}
+                                        onClick={() => setEditingNoteForId(fav.id)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter' || e.key === ' ') {
+                                                e.preventDefault();
+                                                setEditingNoteForId(fav.id);
+                                            }
+                                        }}
+                                        className="text-[10px] font-bold text-yellow-600 dark:text-yellow-400 italic mb-6 p-3 bg-yellow-500/5 rounded-2xl border border-yellow-500/10 backdrop-blur-sm cursor-pointer hover:bg-yellow-500/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                                        aria-label={`Edit note for favorite`}
+                                    >
+                                        “{fav.note}”
+                                    </div>
                                 )
                               )}
                               

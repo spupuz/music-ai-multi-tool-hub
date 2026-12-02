@@ -303,7 +303,23 @@ const RandomMusicStyleGenerator: React.FC<ToolProps> = ({ trackLocalEvent }) => 
                             />
                             <Button onClick={() => handleSaveNote(fEntry.style.id)} variant="primary" size="xs" className="text-[9px] font-black uppercase tracking-widest px-3 py-2 h-auto bg-emerald-500 text-black">Commit</Button>
                           </div>
-                        ) : (fEntry.note && <p className="text-[9px] text-emerald-500 font-bold italic my-3 p-3 bg-emerald-500/10 rounded-xl border border-emerald-500/10 break-words cursor-pointer hover:bg-emerald-500/20 transition-all" onClick={() => setEditingNoteForId(fEntry.style.id)}>{fEntry.note}</p>)}
+                        ) : (fEntry.note && (
+                                        <div
+                                            role="button"
+                                            tabIndex={0}
+                                            onClick={() => setEditingNoteForId(fEntry.style.id)}
+                                            onKeyDown={(e) => {
+                                                if (e.key === 'Enter' || e.key === ' ') {
+                                                    e.preventDefault();
+                                                    setEditingNoteForId(fEntry.style.id);
+                                                }
+                                            }}
+                                            className="text-[9px] text-emerald-500 font-bold italic my-3 p-3 bg-emerald-500/10 rounded-xl border border-emerald-500/10 break-words cursor-pointer hover:bg-emerald-500/20 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                                            aria-label={`Edit note for ${fEntry.style.genres.join(', ')}`}
+                                        >
+                                            {fEntry.note}
+                                        </div>
+                                    ))}
                         <RenderSavedItemActions item={fEntry} itemType="favorite" handleLoadSavedStyle={handleLoadSavedStyle} handleToggleFavorite={handleToggleFavorite} isFavorite={isFavorite} setEditingNoteForId={setEditingNoteForId} />
                       </div>
                     ))}
