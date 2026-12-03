@@ -87,6 +87,7 @@ const StatsPage: React.FC<ToolProps> = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [tooltipContent, setTooltipContent] = useState("");
+  const [hoveredGeo, setHoveredGeo] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -228,24 +229,17 @@ const StatsPage: React.FC<ToolProps> = () => {
                       <Geography
                         key={geo.rsmKey}
                         geography={geo}
-                        onMouseEnter={() => setTooltipContent(`${countryName}: ${count.toLocaleString()} visits`)}
-                        onMouseLeave={() => setTooltipContent("")}
-                        style={{
-                          default: {
-                            fill: getCountryFill(count, "#1e293b"),
-                            outline: "none",
-                            stroke: "#00000030",
-                            strokeWidth: 0.3
-                          },
-                          hover: {
-                            fill: "#10b981",
-                            outline: "none",
-                            cursor: "pointer"
-                          },
-                          pressed: {
-                            fill: "#059669",
-                            outline: "none"
-                          }
+                        fill={hoveredGeo === geo.rsmKey ? "#10b981" : getCountryFill(count, "#1e293b")}
+                        stroke="#00000030"
+                        strokeWidth={0.3}
+                        style={{ outline: "none", cursor: hoveredGeo === geo.rsmKey ? "pointer" : "default" }}
+                        onMouseEnter={() => {
+                          setHoveredGeo(geo.rsmKey);
+                          setTooltipContent(`${countryName}: ${count.toLocaleString()} visits`);
+                        }}
+                        onMouseLeave={() => {
+                          setHoveredGeo(null);
+                          setTooltipContent("");
                         }}
                       />
                     );
