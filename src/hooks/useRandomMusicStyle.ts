@@ -16,14 +16,15 @@ import type {
     LockedCategoriesState, IntensityLevel, MultiSelectItemCategoryKey 
 } from '@/types';
 import { safeSetItem, safeRemoveItem, safeGetItem } from '@/services/safeStorage';
+import { shuffleArray } from '@/utils/arrayUtils';
 
-// Helper function (can be moved to utils if used elsewhere)
+// Helper function: returns 'count' random elements from the combined pool
+// using Fisher-Yates shuffle (O(n), unbiased) instead of sort(Math.random()) (O(n log n), biased).
 const getRandomElements = <T,>(predefinedArr: T[], customArr: T[], count: number): T[] => {
   const combinedArr = [...predefinedArr, ...customArr];
   if (combinedArr.length === 0) return [];
-  if (combinedArr.length <= count) return [...combinedArr].sort(() => 0.5 - Math.random()); // Shuffle if count is >= length
-  const shuffled = [...combinedArr].sort(() => 0.5 - Math.random());
-  return shuffled.slice(0, count);
+  if (combinedArr.length <= count) return shuffleArray([...combinedArr]);
+  return shuffleArray([...combinedArr]).slice(0, count);
 };
 
 const categoryDataSources: Record<CustomItemCategoryKey, string[]> = {
