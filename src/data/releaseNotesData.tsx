@@ -8,6 +8,28 @@ export interface ReleaseNoteItem {
 
 export const releaseNotes: ReleaseNoteItem[] = [
   {
+    version: "2.7.75",
+    content: (
+      <section id="version-2.7.75">
+        <SectionTitle>Version 2.7.75 - 2026-12-04</SectionTitle>
+        <SubSectionTitle>Added</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #187</STRONG>: Add keyboard accessibility (role, tabIndex, Enter/Space activation, focus-visible rings, aria-labels) to clickable div elements across ChordProgression, CreativeConceptBlender, RandomMusicStyleGenerator, and SparkTune tools.</LI>
+        </UL>
+        <SubSectionTitle>Changed</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #189</STRONG>: Replace biased <CODE>sort(Math.random())</CODE> shuffle with Fisher-Yates (<CODE>shuffleArray</CODE>) in <CODE>getRandomElements</CODE> for unbiased random music-style selection.</LI>
+          <LI><STRONG>PR #186</STRONG>: Precompute song creation timestamps once per recompute in <CODE>DetailedSongPerformanceTable</CODE> instead of allocating fresh <CODE>Date</CODE> objects for every per-day metric; sort by precomputed <CODE>_createdAtMs</CODE>.</LI>
+          <LI><STRONG>PR #185</STRONG>: Reuse <CODE>Uint8Array</CODE> buffers and pre-compute gradient stops in <CODE>AudioVisualizer</CODE> to eliminate per-frame allocation and <CODE>createLinearGradient</CODE> calls at 60fps.</LI>
+        </UL>
+        <SubSectionTitle>Fixed</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #188</STRONG>: Fix analytics map choropleth for <CODE>react-simple-maps</CODE> v5 — track hovered geography via state and apply hover fill/stroke/cursor directly instead of tooltip-only styling.</LI>
+        </UL>
+      </section>
+    )
+  },
+  {
     version: "2.7.74",
     content: (
       <section id="version-2.7.74">

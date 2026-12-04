@@ -1,3 +1,19 @@
+## [2.7.75] - 2026-12-04
+
+### Added
+
+- **PR #187**: Add keyboard accessibility (role, tabIndex, Enter/Space activation, focus-visible rings, aria-labels) to clickable div elements across ChordProgression, CreativeConceptBlender, RandomMusicStyleGenerator, and SparkTune tools.
+
+### Changed
+
+- **PR #189**: Replace biased `sort(Math.random())` shuffle with Fisher-Yates (`shuffleArray`) in `getRandomElements` for unbiased random music-style selection.
+- **PR #186**: Precompute song creation timestamps once per recompute in `DetailedSongPerformanceTable` instead of allocating fresh `Date` objects for every per-day metric; sort by precomputed `_createdAtMs`.
+- **PR #185**: Reuse `Uint8Array` buffers and pre-compute gradient stops in `AudioVisualizer` to eliminate per-frame allocation and `createLinearGradient` calls at 60fps.
+
+### Fixed
+
+- **PR #188**: Fix analytics map choropleth for `react-simple-maps` v5 — track hovered geography via state and apply hover fill/stroke/cursor directly instead of tooltip-only styling.
+
 ## [2.7.74] - 2026-11-26
 
 ### Changed
