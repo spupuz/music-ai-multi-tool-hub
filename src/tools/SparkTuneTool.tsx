@@ -388,10 +388,19 @@ Get your entry in on time! ⚡️
                             {savedChallenges.length > 0 ? (
                                 <div className="overflow-y-auto pr-4 space-y-3 flex-grow scrollbar-thin scrollbar-thumb-white/10">
                                     {savedChallenges.map(challenge => (
-                                        <div 
-                                            key={challenge.id} 
+                                        <div
+                                            key={challenge.id}
+                                            role="button"
+                                            tabIndex={0}
                                             onClick={() => loadChallengeToForm(challenge)}
-                                            className="group relative p-6 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/5 rounded-3xl hover:border-emerald-500/50 hover:bg-white dark:hover:bg-white/10 cursor-pointer transition-all duration-300"
+                                            onKeyDown={(e) => {
+                                                if (e.key === 'Enter' || e.key === ' ') {
+                                                    e.preventDefault();
+                                                    loadChallengeToForm(challenge);
+                                                }
+                                            }}
+                                            className="group relative p-6 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/5 rounded-3xl hover:border-emerald-500/50 hover:bg-white dark:hover:bg-white/10 cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                                            aria-label={`Load challenge: ${challenge.challengeName}`}
                                         >
                                             <div className="flex justify-between items-center mb-2">
                                                 <p className="text-sm font-black uppercase tracking-tight text-gray-900 dark:text-white group-hover:text-emerald-500 transition-colors">{challenge.challengeName}</p>
