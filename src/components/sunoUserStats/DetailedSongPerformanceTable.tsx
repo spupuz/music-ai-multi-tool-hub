@@ -35,6 +35,7 @@ interface SongPerformanceData extends SunoClip {
   _displayNameLower?: string;
   _handleLower?: string;
   _tagsLower?: string;
+  _createdAtMs: number;
   upvoteRate: number | null;
   commentRate: number | null;
   playsPerDay: number | null;
@@ -55,11 +56,12 @@ const calculateCommentRate = (plays: number, comments: number): number | null =>
     return parseFloat(((comments / plays) * 100).toFixed(2));
 };
 
-const calculatePerDayMetric = (value: number, createdAt: string): number | null => {
-    const createdDate = new Date(createdAt);
-    const today = new Date();
-    const diffTime = Math.abs(today.getTime() - createdDate.getTime());
-    const diffDays = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+// ⚡ Bolt: callers pass precomputed timestamps so the table builds one Date per
+// song instead of six, and the sort comparator allocates none at all.
+const calculatePerDayMetric = (value: number, createdAtMs: number, nowMs: number): number | null => {
+    const diffDays = Math.max(1, Math.ceil(Math.abs(nowMs - createdAtMs) / MS_PER_DAY));
     return parseFloat((value / diffDays).toFixed(2));
 };
 
@@ -82,21 +84,28 @@ const DetailedSongPerformanceTable: React.FC<DetailedSongPerformanceTableProps> 
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
 
   const enhancedSongs = useMemo<SongPerformanceData[]>(() => {
-    return songs.map(song => ({
-      ...song,
-      _titleLower: song.title.toLowerCase(),
-      _displayNameLower: song.display_name.toLowerCase(),
-      _handleLower: song.handle.toLowerCase(),
-      _tagsLower: song.metadata?.tags?.toLowerCase() || "",
-      upvoteRate: calculateUpvoteRate(song.play_count || 0, song.upvote_count || 0),
-      commentRate: calculateCommentRate(song.play_count || 0, song.comment_count || 0),
-      playsPerDay: calculatePerDayMetric(song.play_count || 0, song.created_at),
-      upvotesPerDay: calculatePerDayMetric(song.upvote_count || 0, song.created_at),
-      commentsPerDay: calculatePerDayMetric(song.comment_count || 0, song.created_at),
-      playsDelta: calculateDelta(songInteractionHistory[song.id], 'plays'),
-      upvotesDelta: calculateDelta(songInteractionHistory[song.id], 'upvotes'),
-      commentsDelta: calculateDelta(songInteractionHistory[song.id], 'comment_count'),
-    }));
+    // ⚡ Bolt: compute "now" and each song's creation timestamp once per
+    // recompute instead of allocating fresh Date objects for every metric.
+    const nowMs = Date.now();
+    return songs.map(song => {
+      const createdAtMs = new Date(song.created_at).getTime();
+      return {
+        ...song,
+        _createdAtMs: createdAtMs,
+        _titleLower: song.title.toLowerCase(),
+        _displayNameLower: song.display_name.toLowerCase(),
+        _handleLower: song.handle.toLowerCase(),
+        _tagsLower: song.metadata?.tags?.toLowerCase() || "",
+        upvoteRate: calculateUpvoteRate(song.play_count || 0, song.upvote_count || 0),
+        commentRate: calculateCommentRate(song.play_count || 0, song.comment_count || 0),
+        playsPerDay: calculatePerDayMetric(song.play_count || 0, createdAtMs, nowMs),
+        upvotesPerDay: calculatePerDayMetric(song.upvote_count || 0, createdAtMs, nowMs),
+        commentsPerDay: calculatePerDayMetric(song.comment_count || 0, createdAtMs, nowMs),
+        playsDelta: calculateDelta(songInteractionHistory[song.id], 'plays'),
+        upvotesDelta: calculateDelta(songInteractionHistory[song.id], 'upvotes'),
+        commentsDelta: calculateDelta(songInteractionHistory[song.id], 'comment_count'),
+      };
+    });
   }, [songs, songInteractionHistory]);
 
   const filteredAndSortedSongs = useMemo(() => {
@@ -141,8 +150,8 @@ const DetailedSongPerformanceTable: React.FC<DetailedSongPerformanceTableProps> 
           bSortValue = b._titleLower || b.title.toLowerCase();
           break;
         case 'created_at':
-          aSortValue = new Date(a.created_at);
-          bSortValue = new Date(b.created_at);
+          aSortValue = a._createdAtMs;
+          bSortValue = b._createdAtMs;
           break;
         case 'duration':
           aSortValue = a.metadata?.duration || 0;
