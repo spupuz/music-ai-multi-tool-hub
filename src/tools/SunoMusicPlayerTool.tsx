@@ -623,9 +623,9 @@ const SunoMusicPlayerTool: React.FC<ToolProps> = ({ trackLocalEvent }) => {
               </div>
             </div>
             <div className="flex-shrink-0 flex sm:flex-col gap-3">
-              <Button onClick={handleShowLyrics} variant="ghost" size="sm" className="p-4 border-gray-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 rounded-2xl text-emerald-600 dark:text-emerald-400 shadow-none" title="Lyrics" startIcon={<LyricsPlayerIcon />} />
-              <Button onClick={handleShowMetadata} variant="ghost" size="sm" className="p-4 border-gray-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 rounded-2xl text-emerald-600 dark:text-emerald-400 shadow-none" title="Metadata" startIcon={<InfoPlayerIcon />} />
-              <Button onClick={handleShareSong} variant="ghost" size="sm" className="p-4 border-gray-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 rounded-2xl text-emerald-600 dark:text-emerald-400 shadow-none" title={copyShareLinkStatus || "Share"} startIcon={<SharePlayerIcon />} />
+              <Button onClick={handleShowLyrics} variant="ghost" size="sm" className="p-4 border-gray-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 rounded-2xl text-emerald-600 dark:text-emerald-400 shadow-none" title="Lyrics" aria-label="Show lyrics" startIcon={<LyricsPlayerIcon />} />
+              <Button onClick={handleShowMetadata} variant="ghost" size="sm" className="p-4 border-gray-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 rounded-2xl text-emerald-600 dark:text-emerald-400 shadow-none" title="Metadata" aria-label="Show metadata" startIcon={<InfoPlayerIcon />} />
+              <Button onClick={handleShareSong} variant="ghost" size="sm" className="p-4 border-gray-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/10 rounded-2xl text-emerald-600 dark:text-emerald-400 shadow-none" title={copyShareLinkStatus || "Share"} aria-label="Share song" startIcon={<SharePlayerIcon />} />
             </div>
           </div>
           {copyShareLinkStatus && (
