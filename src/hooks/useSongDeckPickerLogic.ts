@@ -51,35 +51,25 @@ export const useSongDeckPickerLogic = ({ trackLocalEvent }: ToolProps) => {
         maxLoggedSongsN: 50 
     });
 
+    // ⚡ Bolt: Build O(1) lookup sets for logged cards and grouped songs to avoid O(N*M) filter
+    const loggedCardKeys = useMemo(() => 
+        new Set(persistenceState.loggedCards.map(log => `${log.title}|${log.artistName}|${log.source}`))
+    , [persistenceState.loggedCards]);
+
+    const groupedCardKeys = useMemo(() => 
+        new Set(specialModes.songGroups.flatMap(group => 
+            group.songs.map(s => `${s.title}|${s.artistName}|${s.source}`)
+        ))
+    , [specialModes.songGroups]);
+
     const unloggedDeckForDisplay = useMemo(() => {
         return shuffleArray(
-            dataState.fullDeck.filter(card => 
-                !persistenceState.loggedCards.some(log => 
-                    log.title === card.title && 
-                    log.artistName === card.artistName && 
-                    log.source === card.originalInputLine
-                ) &&
-                !specialModes.songGroups.some(group => 
-                    group.songs.some(groupSong => 
-                        groupSong.title === card.title && 
-                        groupSong.artistName === card.artistName && 
-                        groupSong.source === card.originalInputLine
-                    )
-                )
-            )
+            dataState.fullDeck.filter(card => {
+                const key = `${card.title}|${card.artistName}|${card.originalInputLine}`;
+                return !loggedCardKeys.has(key) && !groupedCardKeys.has(key);
+            })
         );
-    }, [dataState.fullDeck, persistenceState.loggedCards, specialModes.songGroups]);
-
-    // Update specialModes with real unloggedDeck
-    // In practice, since we pass arguments, we might need to handle this inside the hook if dependecy cycle exists.
-    // However, we can just pass the derived state to the functions when called if needed.
-    // Let's assume useDeckSpecialModes uses its passed unloggedDeckForDisplay internally. 
-    // Wait, useDeckSpecialModes was called with []. I should pass the *real* one.
-    // But unloggedDeckForDisplay depends on specialModes.songGroups. This is a cycle.
-    
-    // FIX CYCLE: Calculate unlogged without groups first if needed, or pass fullDeck and groups separately.
-    // Actually, in the monolithic version, it was calculated like this. 
-    // I'll make useDeckSpecialModes not take unloggedDeckForDisplay as a prop, but as an argument to its methods.
+    }, [dataState.fullDeck, loggedCardKeys, groupedCardKeys]);
 
     const animationState = useDeckAnimation({
         unloggedDeckForDisplay,
