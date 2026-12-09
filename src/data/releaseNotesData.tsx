@@ -8,6 +8,22 @@ export interface ReleaseNoteItem {
 
 export const releaseNotes: ReleaseNoteItem[] = [
   {
+    version: "2.7.76",
+    content: (
+      <section id="version-2.7.76">
+        <SectionTitle>Version 2.7.76 - 2026-12-09</SectionTitle>
+        <SubSectionTitle>Changed</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #191</STRONG>: Optimize unlogged deck filtering in Song Deck Picker from O(N*M) per recompute to O(N) by precomputing Set lookups for logged cards and grouped songs.</LI>
+        </UL>
+        <SubSectionTitle>Fixed</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #190</STRONG>: Add <CODE>aria-label</CODE> attributes to icon-only Lyrics, Metadata, and Share controls in the Suno Music Player for screen-reader accessibility.</LI>
+        </UL>
+      </section>
+    )
+  },
+  {
     version: "2.7.75",
     content: (
       <section id="version-2.7.75">

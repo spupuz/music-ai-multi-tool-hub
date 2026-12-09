@@ -1,3 +1,13 @@
+## [2.7.76] - 2026-12-09
+
+### Changed
+
+- **PR #191**: Optimize unlogged deck filtering in Song Deck Picker from O(N*M) per recompute to O(N) by precomputing Set lookups for logged cards and grouped songs.
+
+### Fixed
+
+- **PR #190**: Add `aria-label` attributes to icon-only Lyrics, Metadata, and Share controls in the Suno Music Player for screen-reader accessibility.
+
 ## [2.7.75] - 2026-12-04
 
 ### Added
