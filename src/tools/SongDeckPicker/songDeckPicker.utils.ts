@@ -1,6 +1,7 @@
 // songDeckPicker.utils.ts
 import type { SongCardInterface } from '@/types';
-import { fetchSunoClipById } from '@/services/sunoService'; 
+import { fetchSunoClipById } from '@/services/sunoService';
+import { sanitizeUrlForHref } from '@/utils/urlUtils'; 
 
 export const shuffleArray = <T,>(array: T[]): T[] => {
     const newArray = [...array];
@@ -41,13 +42,9 @@ export const parseKeyValueFormat = (line: string): SongCardInterface | { error: 
         else if (key === 'Title') { card.title = value; foundTitle = true; }
         else if (key === 'Image') card.imageUrl = value;
         else if (key === 'Link') {
-            try {
-                const url = new URL(value);
-                if (['http:', 'https:'].includes(url.protocol)) {
-                    card.webLink = value;
-                }
-            } catch (_) {
-                // Ignore invalid URLs
+            const sanitizedUrl = sanitizeUrlForHref(value);
+            if (sanitizedUrl) {
+                card.webLink = sanitizedUrl;
             }
         }
         else if (key === 'Color') card.color = value && /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/i.test(value) ? value : undefined;
