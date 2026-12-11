@@ -1,3 +1,9 @@
+## [2.7.77] - 2026-12-11
+
+### Fixed
+
+- **PR #192**: Sanitize `Link` URLs in the Song Deck Picker custom-format parser via the shared `sanitizeUrlForHref` helper, ensuring only safe `http`/`https` links are rendered as anchors.
+
 ## [2.7.76] - 2026-12-09
 
 ### Changed

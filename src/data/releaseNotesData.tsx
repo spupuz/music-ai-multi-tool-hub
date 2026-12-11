@@ -8,6 +8,18 @@ export interface ReleaseNoteItem {
 
 export const releaseNotes: ReleaseNoteItem[] = [
   {
+    version: "2.7.77",
+    content: (
+      <section id="version-2.7.77">
+        <SectionTitle>Version 2.7.77 - 2026-12-11</SectionTitle>
+        <SubSectionTitle>Fixed</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #192</STRONG>: Sanitize <CODE>Link</CODE> URLs in the Song Deck Picker custom-format parser via the shared <CODE>sanitizeUrlForHref</CODE> helper, ensuring only safe <CODE>http</CODE>/<CODE>https</CODE> links are rendered as anchors.</LI>
+        </UL>
+      </section>
+    )
+  },
+  {
     version: "2.7.76",
     content: (
       <section id="version-2.7.76">
