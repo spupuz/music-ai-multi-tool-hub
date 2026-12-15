@@ -195,9 +195,9 @@ const ImageUpload: React.FC<ImageUploadProps> = ({ onImageUpload, label = "Uploa
       {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
       
       {isCropping && uncroppedImageSrc && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 p-4" aria-modal="true" role="dialog">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 p-4" aria-modal="true" role="dialog" aria-labelledby="crop-modal-title">
           <div className="glass-card border-gray-200 dark:border-white/10 p-8 max-w-4xl h-[90vh] flex flex-col">
-            <h2 className="text-xl font-black uppercase tracking-tight mb-4 text-gray-900 dark:text-white">Crop Your Image</h2>
+            <h2 id="crop-modal-title" className="text-xl font-black uppercase tracking-tight mb-4 text-gray-900 dark:text-white">Crop Your Image</h2>
             <div className="flex-grow min-h-0 flex justify-center items-center">
                 <ReactCrop
                     crop={crop}
