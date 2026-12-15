@@ -8,6 +8,18 @@ export interface ReleaseNoteItem {
 
 export const releaseNotes: ReleaseNoteItem[] = [
   {
+    version: "2.7.78",
+    content: (
+      <section id="version-2.7.78">
+        <SectionTitle>Version 2.7.78 - 2026-12-15</SectionTitle>
+        <SubSectionTitle>Fixed</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #193</STRONG>: Add <CODE>aria-labelledby</CODE> to the ImageUpload crop modal and an <CODE>id</CODE> to its heading so the dialog has an accessible name for screen readers.</LI>
+        </UL>
+      </section>
+    )
+  },
+  {
     version: "2.7.77",
     content: (
       <section id="version-2.7.77">

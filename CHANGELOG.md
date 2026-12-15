@@ -1,3 +1,9 @@
+## [2.7.78] - 2026-12-15
+
+### Fixed
+
+- **PR #193**: Add `aria-labelledby` to the ImageUpload crop modal and an `id` to its heading so the dialog has an accessible name for screen readers.
+
 ## [2.7.77] - 2026-12-11
 
 ### Fixed
