@@ -103,3 +103,14 @@ Riffusion / Flow Music is separate and still streams via its own accessible GCS 
 ## 📄 License
 
 For personal and creative use. **PROVIDED "AS IS"** without warranty.
+## 🐳 Docker (Self-Host)
+
+Build and run the static SPA locally with Docker (no Node.js install required):
+
+```bash
+docker build -t music-ai-multi-tool-hub .
+docker run --rm -p 8080:80 music-ai-multi-tool-hub
+# open http://localhost:8080
+```
+
+The container serves the Vite `dist/` build via nginx with SPA routing fallback. AI/Suno features still use the configured Worker proxy (`gemini-proxy.spupuz.workers.dev`) the same way as the Cloudflare Pages deployment.

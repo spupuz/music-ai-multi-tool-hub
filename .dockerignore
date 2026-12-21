@@ -1,0 +1,17 @@
+# Dependencies / build outputs (rebuilt inside image)
+node_modules
+dist
+.git
+.jules
+
+# Local/dev artifacts
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+.DS_Store
+
+# IDE/editor
+.vscode
+.idea
