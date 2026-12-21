@@ -8,6 +8,22 @@ export interface ReleaseNoteItem {
 
 export const releaseNotes: ReleaseNoteItem[] = [
   {
+    version: "2.7.79",
+    content: (
+      <section id="version-2.7.79">
+        <SectionTitle>Version 2.7.79 - 2026-12-21</SectionTitle>
+        <SubSectionTitle>Added</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #195</STRONG>: Add <CODE>Dockerfile</CODE> and <CODE>.dockerignore</CODE> for self-hosted static deployment of the SPA via nginx, with docs in <CODE>README.md</CODE>.</LI>
+        </UL>
+        <SubSectionTitle>Fixed</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #194</STRONG>: Fix duplicate JSX attributes (<CODE>role</CODE>, <CODE>tabIndex</CODE>, <CODE>aria-label</CODE>) on modal dialogs and close buttons introduced in the accessibility pass, restoring TypeScript compilation; improve keyboard/screen-reader access on <CODE>LyricHistoryModal</CODE>, <CODE>SongLifecycleChartModal</CODE>, and <CODE>SunoMusicPlayerTool</CODE> lyrics modal.</LI>
+        </UL>
+      </section>
+    )
+  },
+  {
     version: "2.7.78",
     content: (
       <section id="version-2.7.78">

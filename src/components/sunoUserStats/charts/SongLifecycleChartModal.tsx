@@ -173,11 +173,11 @@ const SongLifecycleChartModal: React.FC<SongLifecycleChartModalProps> = ({ song,
 
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4" role="button" onClick={onClose} aria-label="Close" tabIndex={0} tabIndex={0} role="dialog" aria-modal="true" aria-labelledby="lifecycle-modal-title">
+    <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4" onClick={onClose} aria-label="Close" tabIndex={0} role="dialog" aria-modal="true" aria-labelledby="lifecycle-modal-title">
       <div className="bg-gray-850 p-4 sm:p-6 rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col border border-emerald-500" onClick={(e) => e.stopPropagation()}>
         <div className="flex justify-between items-center mb-3">
           <h2 id="lifecycle-modal-title" className="text-xl font-semibold text-emerald-300">Song Lifecycle Analysis</h2>
-          <button role="button" onClick={onClose} aria-label="Close" tabIndex={0} tabIndex={0} className="p-1 rounded-md hover:bg-gray-700 text-gray-400 hover:text-white outline-none focus-visible:ring-2 focus-visible:ring-emerald-500" aria-label="Close modal">&times;</button>
+          <button onClick={onClose} aria-label="Close modal" tabIndex={0} className="p-1 rounded-md hover:bg-gray-700 text-gray-400 hover:text-white outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">&times;</button>
         </div>
         <div className="flex-shrink-0 mb-3">
           <p className="text-sm text-gray-400">Song: <strong className="text-emerald-200">{song.title}</strong> by @{song.handle}</p>

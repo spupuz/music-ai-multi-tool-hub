@@ -1,3 +1,13 @@
+## [2.7.79] - 2026-12-21
+
+### Added
+
+- **PR #195**: Add `Dockerfile` and `.dockerignore` for self-hosted static deployment of the SPA via nginx, with docs in `README.md`.
+
+### Fixed
+
+- **PR #194**: Fix duplicate JSX attributes (`role`, `tabIndex`, `aria-label`) on modal dialogs and close buttons introduced in the accessibility pass, restoring TypeScript compilation; improve keyboard/screen-reader access on `LyricHistoryModal`, `SongLifecycleChartModal`, and `SunoMusicPlayerTool` lyrics modal.
+
 ## [2.7.78] - 2026-12-15
 
 ### Fixed
