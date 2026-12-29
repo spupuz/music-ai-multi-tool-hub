@@ -8,6 +8,22 @@ export interface ReleaseNoteItem {
 
 export const releaseNotes: ReleaseNoteItem[] = [
   {
+    version: "2.7.80",
+    content: (
+      <section id="version-2.7.80">
+        <SectionTitle>Version 2.7.80 - 2026-12-29</SectionTitle>
+        <SubSectionTitle>Changed</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #197</STRONG>: Improve a11y of the audio upload dropzone in LyricsSynchronizer — keyboard (Enter/Space) activation, <CODE>role="button"</CODE>, <CODE>tabIndex</CODE>, and <CODE>aria-label</CODE> for screen-reader access.</LI>
+        </UL>
+        <SubSectionTitle>Fixed</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #196</STRONG>: Wrap raw lyrics in a delimited <CODE><lyrics></CODE> data block in Gemini analysis prompts to mitigate prompt injection from user-supplied lyrics.</LI>
+        </UL>
+      </section>
+    )
+  },
+  {
     version: "2.7.79",
     content: (
       <section id="version-2.7.79">

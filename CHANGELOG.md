@@ -1,3 +1,13 @@
+## [2.7.80] - 2026-12-29
+
+### Changed
+
+- **PR #197**: Improve a11y of the audio upload dropzone in LyricsSynchronizer — keyboard (Enter/Space) activation, `role="button"`, `tabIndex`, and `aria-label` for screen-reader access.
+
+### Fixed
+
+- **PR #196**: Wrap raw lyrics in a delimited data block in Gemini analysis prompts to mitigate prompt injection from user-supplied lyrics.
+
 ## [2.7.79] - 2026-12-21
 
 ### Added
