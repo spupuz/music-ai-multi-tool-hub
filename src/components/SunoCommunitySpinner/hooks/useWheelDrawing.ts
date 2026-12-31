@@ -88,12 +88,29 @@ export function useWheelDrawing({
 
     }, [wheelSegments, currentAngle, wheelTextFont, toolAccentColor, isSpinning, spinResult, glowIntensity, wheelSegmentBorderColor]);
 
+    // ⚡ Bolt: Keep the ResizeObserver stable across animation frames. drawWheel changes
+    // on every currentAngle update while spinning, so depending on it tore down and
+    // recreated the observer (and reset canvas dimensions) on every frame.
+    const drawWheelRef = useRef(drawWheel);
+    drawWheelRef.current = drawWheel;
+
     useEffect(() => {
         const canvas = canvasRef.current; const container = canvasContainerRef.current; if (!canvas || !container) return;
-        const resizeObserver = new ResizeObserver(entries => { for (let entry of entries) { const { width, height } = entry.contentRect; canvas.width = width; canvas.height = height; drawWheel(); } });
-        resizeObserver.observe(container); canvas.width = container.offsetWidth; canvas.height = container.offsetHeight; drawWheel();
-        return () => resizeObserver.unobserve(container);
-    }, [drawWheel]);
+        const resizeCanvas = (width: number, height: number) => {
+            const nextWidth = Math.max(1, Math.round(width));
+            const nextHeight = Math.max(1, Math.round(height));
+            if (canvas.width !== nextWidth || canvas.height !== nextHeight) {
+                canvas.width = nextWidth; canvas.height = nextHeight;
+            }
+            drawWheelRef.current();
+        };
+        const resizeObserver = new ResizeObserver(entries => {
+            for (let entry of entries) { const { width, height } = entry.contentRect; resizeCanvas(width, height); }
+        });
+        resizeObserver.observe(container);
+        resizeCanvas(container.offsetWidth, container.offsetHeight);
+        return () => resizeObserver.disconnect();
+    }, []);
 
     return {
         canvasRef,
