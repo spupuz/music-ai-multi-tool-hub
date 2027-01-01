@@ -1,3 +1,10 @@
+## [2.7.81] - 2027-01-01
+
+### Fixed
+
+- **PR #199**: Stabilize ResizeObserver in useWheelDrawing across spin frames to prevent canvas reset on every animation frame.
+- **PR #198**: Fix malformed JSX tag in releaseNotesData.tsx breaking TypeScript compilation.
+
 ## [2.7.80] - 2026-12-29
 
 ### Changed

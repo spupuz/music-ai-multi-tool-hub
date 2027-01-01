@@ -8,6 +8,19 @@ export interface ReleaseNoteItem {
 
 export const releaseNotes: ReleaseNoteItem[] = [
   {
+    version: "2.7.81",
+    content: (
+      <section id="version-2.7.81">
+        <SectionTitle>Version 2.7.81 - 2027-01-01</SectionTitle>
+        <SubSectionTitle>Fixed</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #199</STRONG>: Stabilize ResizeObserver in useWheelDrawing across spin frames to prevent canvas reset on every animation frame.</LI>
+          <LI><STRONG>PR #198</STRONG>: Fix malformed JSX tag in releaseNotesData.tsx breaking TypeScript compilation.</LI>
+        </UL>
+      </section>
+    )
+  },
+  {
     version: "2.7.80",
     content: (
       <section id="version-2.7.80">
