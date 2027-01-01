@@ -18,7 +18,7 @@ export const releaseNotes: ReleaseNoteItem[] = [
         </UL>
         <SubSectionTitle>Fixed</SubSectionTitle>
         <UL>
-          <LI><STRONG>PR #196</STRONG>: Wrap raw lyrics in a delimited <CODE><lyrics></CODE> data block in Gemini analysis prompts to mitigate prompt injection from user-supplied lyrics.</LI>
+          <LI><STRONG>PR #196</STRONG>: Wrap raw lyrics in a delimited data block in Gemini analysis prompts to mitigate prompt injection from user-supplied lyrics.</LI>
         </UL>
       </section>
     )
