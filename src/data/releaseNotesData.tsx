@@ -8,6 +8,18 @@ export interface ReleaseNoteItem {
 
 export const releaseNotes: ReleaseNoteItem[] = [
   {
+    version: "2.7.82",
+    content: (
+      <section id="version-2.7.82">
+        <SectionTitle>Version 2.7.82 - 2027-01-01</SectionTitle>
+        <SubSectionTitle>Added</SubSectionTitle>
+        <UL>
+          <LI><STRONG>PR #200</STRONG>: Add optional <CODE>info</CODE> prop with a keyboard-accessible info tooltip to <CODE>CheckboxField</CODE>, <CODE>SelectField</CODE>, and <CODE>SliderField</CODE> — Tab-focusable trigger (<CODE>tabIndex={0}</CODE>, <CODE>role="button"</CODE>, <CODE>aria-label</CODE>, focus-visible ring) that reveals on focus, matching <CODE>InputField</CODE>/<CODE>TextAreaField</CODE>. Fully backward-compatible.</LI>
+        </UL>
+      </section>
+    )
+  },
+  {
     version: "2.7.81",
     content: (
       <section id="version-2.7.81">

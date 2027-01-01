@@ -1,3 +1,9 @@
+## [2.7.82] - 2027-01-01
+
+### Added
+
+- **PR #200**: Add optional `info` prop with a keyboard-accessible info tooltip to `CheckboxField`, `SelectField`, and `SliderField` — Tab-focusable trigger (`tabIndex={0}`, `role="button"`, `aria-label`, focus-visible ring) that reveals on focus, matching `InputField`/`TextAreaField`. Fully backward-compatible.
+
 ## [2.7.81] - 2027-01-01
 
 ### Fixed
